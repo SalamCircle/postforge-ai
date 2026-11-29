@@ -32,6 +32,12 @@ jobs:
           git config user.name 'postforge-bot'
           git config user.email 'postforge-bot@users.noreply.github.com'
           python3 scripts/publish.py
+          python3 -c 'from scripts.publication_index import maintain; maintain(".")'
+          git add -A -- queue history
+          if ! git diff --cached --quiet; then
+            git commit -m 'Archive completed publication queue'
+            git push origin HEAD:main
+          fi
         env:
           LIVE_PUBLISH: ${{ vars.LIVE_PUBLISH }}
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
