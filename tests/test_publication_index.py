@@ -30,3 +30,29 @@ class PublicationIndexTests(unittest.TestCase):
             (root / "state" / "bad.json").write_text("{}")
             with self.assertRaises(ValueError):
                 snapshot(root)
+
+    def test_maintenance_preserves_claims_and_is_idempotent(self):
+        import datetime
+        from scripts.publication_index import maintain
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / "state").mkdir()
+            (root / "queue").mkdir()
+            for status in ("published", "claimed", "pending"):
+                key = fingerprint(status)
+                name = status + ".json"
+                (root / "queue" / name).write_text(json.dumps({"text": status, "date": "2026-11-27"}))
+                if status != "pending":
+                    d = {"fingerprint": key, "status": status, "queue": name}
+                    if status == "published":
+                        d["post_id"] = "urn:li:share:123"
+                    (root / "state" / (key + ".json")).write_text(json.dumps(d))
+            now = datetime.datetime(2026, 11, 29, tzinfo=datetime.timezone.utc)
+            self.assertTrue(maintain(root, now))
+            self.assertTrue((root / "history/queue/published.json").exists())
+            self.assertFalse((root / "queue/published.json").exists())
+            self.assertTrue((root / "queue/claimed.json").exists())
+            self.assertTrue((root / "queue/pending.json").exists())
+            self.assertEqual(len(snapshot(root)["receipts"]), 2)
+            self.assertFalse(maintain(root, now + datetime.timedelta(hours=47)))
+            self.assertTrue(maintain(root, now + datetime.timedelta(hours=48)))
