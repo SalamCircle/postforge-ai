@@ -14,6 +14,8 @@ def snapshot(root):
     for p in sorted((root / "state").glob("*.json")):
         d = json.loads(p.read_text())
         key = d.get("fingerprint")
+        if key is None and p.name == "postforge-launch-" + str(d.get("hash")) + ".json":
+            key = d.get("hash")
         if not isinstance(key, str) or not re.fullmatch(r"[a-f0-9]{64}", key):
             raise ValueError("Unresolved legacy receipt: " + p.name)
         if d.get("status") not in ("claimed", "published"):
@@ -74,7 +76,7 @@ def verified_snapshot(root):
         paths.extend((root / folder).glob("*.json"))
     def blob(p):
         data = p.read_bytes()
-        return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\x00" + data).hexdigest()
+        return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\x00" + data, usedforsecurity=False).hexdigest()
     before = {p.relative_to(root).as_posix(): blob(p) for p in sorted(paths)}
     result = snapshot(root)
     result["inputs"] = before
