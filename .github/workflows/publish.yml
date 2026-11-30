@@ -21,6 +21,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: main
+          fetch-depth: 0
       - run: python3 -m pip install -r requirements.txt
       - name: Verify regression tests before publishing
         run: python3 -m unittest discover -s tests -v
@@ -31,8 +32,13 @@ jobs:
           fi
           git config user.name 'postforge-bot'
           git config user.email 'postforge-bot@users.noreply.github.com'
-          if [ "${{ github.event_name }}" != push ] || git diff-tree --no-commit-id --name-only -r HEAD | grep -q '^queue/'; then
+          if [ "${{ github.event_name }}" != push ]; then
             python3 scripts/publish.py
+          else
+            changed=$(git diff --name-only "$PUSH_BEFORE" "$PUSH_AFTER" -- queue/)
+            if [ -n "$changed" ]; then
+              python3 scripts/publish.py
+            fi
           fi
           python3 -c 'from scripts.publication_index import maintain, write_index; maintain("."); write_index(".")'
           git add -A -- queue history
@@ -41,5 +47,7 @@ jobs:
             git push origin HEAD:main
           fi
         env:
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.sha }}
           LIVE_PUBLISH: ${{ vars.LIVE_PUBLISH }}
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
