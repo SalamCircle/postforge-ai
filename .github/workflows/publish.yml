@@ -2,7 +2,7 @@ name: PostForge Publisher
 on:
   push:
     branches: [main]
-    paths: ['queue/*.json']
+    paths: ['queue/*.json', 'state/*.json', 'studio/drafts/*.json', 'scripts/publication_index.py', '.github/workflows/publish.yml']
   workflow_dispatch:
   schedule:
     - cron: '0 8,9 * * *'
@@ -31,7 +31,9 @@ jobs:
           fi
           git config user.name 'postforge-bot'
           git config user.email 'postforge-bot@users.noreply.github.com'
-          python3 scripts/publish.py
+          if [ "${{ github.event_name }}" != push ] || git diff-tree --no-commit-id --name-only -r HEAD | grep -q '^queue/'; then
+            python3 scripts/publish.py
+          fi
           python3 -c 'from scripts.publication_index import maintain, write_index; maintain("."); write_index(".")'
           git add -A -- queue history
           if ! git diff --cached --quiet; then
