@@ -32,7 +32,7 @@ jobs:
           git config user.name 'postforge-bot'
           git config user.email 'postforge-bot@users.noreply.github.com'
           python3 scripts/publish.py
-          python3 -c 'from scripts.publication_index import maintain; maintain(".")'
+          python3 -c 'from scripts.publication_index import maintain, write_index; maintain("."); write_index(".")'
           git add -A -- queue history
           if ! git diff --cached --quiet; then
             git commit -m 'Archive completed publication queue'
