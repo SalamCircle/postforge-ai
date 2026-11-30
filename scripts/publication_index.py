@@ -64,5 +64,35 @@ def maintain(root, now=None):
     marker.write_text(json.dumps({"at": now.isoformat()}) + "\n")
     return True
 
+
+def verified_snapshot(root):
+    """Bind each input to its Git blob identity; consumers compare to main tree."""
+    import hashlib
+    root = pathlib.Path(root)
+    paths = []
+    for folder in ("state", "queue", "studio/drafts", "history/queue"):
+        paths.extend((root / folder).glob("*.json"))
+    def blob(p):
+        data = p.read_bytes()
+        return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\x00" + data).hexdigest()
+    before = {p.relative_to(root).as_posix(): blob(p) for p in sorted(paths)}
+    result = snapshot(root)
+    result["inputs"] = before
+    result["topics"] = {}
+    for p in paths:
+        if p.parent == root / "state":
+            continue
+        d = json.loads(p.read_text())
+        result["topics"][p.relative_to(root).as_posix()] = d.get("text", d.get("caption", ""))
+    if any(blob(root / name) != sha for name, sha in before.items()):
+        raise ValueError("Index inputs changed during scan")
+    return result
+
+def write_index(root):
+    root = pathlib.Path(root)
+    target = root / "history" / "publication-index.json"
+    target.parent.mkdir(exist_ok=True)
+    target.write_text(json.dumps(verified_snapshot(root), sort_keys=True, ensure_ascii=False) + "\n")
+
 if __name__ == "__main__":
     print(json.dumps(snapshot(pathlib.Path(__file__).resolve().parents[1]), sort_keys=True))
