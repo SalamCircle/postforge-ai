@@ -56,3 +56,19 @@ class PublicationIndexTests(unittest.TestCase):
             self.assertEqual(len(snapshot(root)["receipts"]), 2)
             self.assertFalse(maintain(root, now + datetime.timedelta(hours=47)))
             self.assertTrue(maintain(root, now + datetime.timedelta(hours=48)))
+
+    def test_verified_index_binds_input_bytes(self):
+        import hashlib
+        from scripts.publication_index import write_index
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / "queue").mkdir()
+            p = root / "queue/example.json"
+            p.write_text(json.dumps({"text": "Example", "date": "2026-11-30"}))
+            write_index(root)
+            index = json.loads((root / "history/publication-index.json").read_text())
+            data = p.read_bytes()
+            expected = hashlib.sha1(b"blob " + str(len(data)).encode() + bytes([0]) + data).hexdigest()
+            self.assertEqual(index["inputs"]["queue/example.json"], expected)
+            self.assertEqual(index["topics"]["queue/example.json"], "Example")
+            self.assertEqual(index["queue"]["example.json"]["status"], "pending")
