@@ -30,8 +30,23 @@ class VisualLayoutTests(unittest.TestCase):
         self.assertEqual(result, render(numbered))
         self.assertEqual(result, render(visual))
         image = Image.open(BytesIO(result))
-        for y, colour in [(480, (54,207,234)), (637, (124,158,255)), (794, (83,223,192)), (951, (195,162,255))]:
-            self.assertEqual(image.getpixel((91, y)), colour)
+        from scripts.publish import GOLDEN_SPLIT, visual_palette, _rgb, _blend
+        palette = visual_palette(visual)
+        self.assertEqual(GOLDEN_SPLIT,742)
+        self.assertEqual(image.getpixel((0,0)),_rgb(palette["primary"]))
+        self.assertEqual(image.getpixel((0,GOLDEN_SPLIT+1)),_blend(_rgb(palette["primary"]),_rgb(palette["text_light"]),0.08))
+
+    def test_custom_palette_and_contrast_validation(self):
+        from scripts.publish import validate
+        v={"title":"Cyber security lessons","points":["Check alerts","Verify evidence"],
+           "design_system":"golden_ratio",
+           "palette":{"primary":"#081728","secondary":"#E8BB65","accent":"#70D9DC","text_light":"#F8FAFC"}}
+        item={"date":"2030-01-01","text":"Example","visual":v}
+        validate(item,"2030-01-01")
+        self.assertNotEqual(render(v),render(dict(v,palette=dict(v["palette"],primary="#20152F"))))
+        for bad in (dict(v,design_system="other"),dict(v,palette={}),dict(v,palette=dict(v["palette"],accent="#081728")),dict(v,palette=dict(v["palette"],primary="red"))):
+            with self.assertRaises(ValueError):
+                validate(dict(item,visual=bad),"2030-01-01")
 
     def test_long_valid_points(self):
         point = "Check the source and verify the evidence before approving automated publication"

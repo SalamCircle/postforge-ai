@@ -10,3 +10,14 @@ For each user-selected publishing time, research one useful topic from primary s
 
 ## Verification
 Run dry-run first; confirm correct account independently before enabling live mode. Verify workflow, receipt, actual image appearance, duplicate prevention and unattended scheduler permissions. Stop on uncertain publication. Never modify unrelated repositories.
+
+
+### Golden Ratio original graphics (default)
+
+Every locally rendered original graphic uses a 1200 x 1200 canvas with a 742px hero and 458px takeaway section (approximately 61.8:38.2). Topic-specific palettes are chosen automatically. To override them, add these optional fields inside the existing visual object:
+
+```json
+{"design_system":"golden_ratio","palette":{"primary":"#081728","secondary":"#E8BB65","accent":"#70D9DC","text_light":"#F8FAFC"}}
+```
+
+All four colours must be six-digit hex values and foreground contrast must be at least 4.5:1 on both background surfaces. Keep the existing title (up to 70 characters), 2–4 points and optional impact labels. Explicit approved image, AI image and link-preview routes are unchanged. No external image service is required.
