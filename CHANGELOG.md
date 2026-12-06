@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — publishing reliability
+
+- Synchronized the dashboard and documented live prompts with local Python fingerprint fallback, verified publication-index preflight, exact UTC slot handling, complete-before-report execution and receipt/image verification.
+- Added recurring ChatGPT opt-in guidance and Unicode fingerprint regression vectors; no credential, live publishing, timing or claim guard changes.
+
 ## [2.0.0] — Unified Edition
 
 - Unified private publishing workspace, content studio, approvals, delivery, recovery and optional research/artwork.

@@ -60,3 +60,7 @@ This manual check reports missing, disabled or configured integrations without p
 ## Impact graphics (no image API)
 
 Original and Smart fallback graphics now use a topic-specific central illustration, connected cards, luminous accents and readable labels derived from the draft. No external artwork or logo is fetched. The draft editor offers Editorial and Impact layouts; optional labels contain two to six names or short phrases already supported by the post. The preview is illustrative; the final deterministic 1200 × 1200 PNG is rendered by the publishing engine. Existing graphics without a layout retain the original editorial renderer. Optional AI artwork remains separate and disabled unless configured.
+
+## Recurring ChatGPT delivery
+
+For explicitly authorized daily scheduling without additional AI-provider keys, follow [the recurring live prompt and reliability procedure](CHATGPT-SETUP.md#7-optional-recurring-daily-publication-explicit-opt-in). Update an existing task instead of duplicating it. Confirm tool access, included Actions capacity, time zone, exact slot, index integrity and actual receipt; a draft alone is not delivery. No scheduled delivery guarantee is implied.

@@ -28,7 +28,7 @@ The hosted dashboard is already available; self-hosting is optional. To host you
 
 [![Copy the ChatGPT prompts](docs/assets/unified-nav-prompts.svg)](docs/CHATGPT-SETUP.md)
 
-Use ordinary ChatGPT with authorized repository access. No OpenAI API key is required by the publishing engine. Write access and availability vary; read-only users can import drafts. Optional Groq, Tavily and Workers AI require their own supported configuration and quotas.
+Use ordinary ChatGPT with authorized repository access. No OpenAI API key is required by the publishing engine. Write access and availability vary; read-only users can import drafts. For explicitly authorized recurring delivery, use the [daily reliability procedure](docs/CHATGPT-SETUP.md#7-optional-recurring-daily-publication-explicit-opt-in), with local Python fingerprint fallback, verified index and exact-slot checks. Optional Groq, Tavily and Workers AI require their own supported configuration and quotas.
 
 ## Original impact graphics
 
