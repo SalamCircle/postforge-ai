@@ -106,6 +106,17 @@ def main():
                 page.locator('[data-tab="settings"]').click()
                 expect(page.locator("#settings")).to_be_visible()
             page.goto("http://127.0.0.1:"+str(server.server_port)+"/")
+            expect(page.locator("#pf-landing-title")).to_contain_text("From a chat")
+            expect(page.locator(".pf-demo-label")).to_have_text("Workflow example")
+            expect(page.locator('link[rel="stylesheet"]')).to_have_attribute("href","./style.css?v=20261207-landing")
+            for width in (1440, 768, 390, 320):
+                page.set_viewport_size({"width":width,"height":844})
+                expect(page.locator("#welcome .pf-start")).to_be_visible()
+                assert page.evaluate("document.documentElement.scrollWidth") <= width+1, f"Landing overflow at {width}px"
+            page.set_viewport_size({"width":390,"height":844})
+            page.locator("#welcome .pf-start").click()
+            expect(page.locator("#connect-panel")).to_be_visible()
+
             page.locator("#repo").fill("owner/private")
             page.locator("#access").fill(TOKEN)
             page.locator("#enable-write").check()

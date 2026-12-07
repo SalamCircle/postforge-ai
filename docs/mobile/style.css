@@ -200,3 +200,42 @@ header{z-index:50}
   #workspace .calendar-week-heading strong{min-width:0;overflow-wrap:anywhere}
   #workspace .calendar-week-heading .secondary{flex-shrink:0}
 }
+
+/* Light product-led entry page. Existing secure connection form and app stay intact. */
+#welcome.pf-landing{max-width:1200px;width:100%;margin:24px auto 22px;padding:0;background:transparent}
+.pf-landing-top{display:grid;grid-template-columns:minmax(0,1.23fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(22px,5vw,62px) 0}
+.pf-landing-copy{min-width:0}
+.pf-kicker{font-size:11px;letter-spacing:.12em;font-weight:750;color:#0a66c2;margin:0 0 18px}
+#welcome.pf-landing h1{font-size:clamp(38px,5.1vw,72px);line-height:1.04;letter-spacing:-.055em;margin:0 0 22px;color:#071a30;font-weight:750}
+#welcome .pf-lead{font-size:clamp(16px,1.7vw,20px);line-height:1.6;margin:0 0 24px;max-width:38em;color:#536173}
+.pf-landing-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.pf-start,.pf-learn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:7px;font-size:15px;font-weight:700;text-decoration:none}
+.pf-start{background:#0a66c2;color:#fff;border:1px solid #0a66c2}
+.pf-start:hover{background:#084f99}
+.pf-learn{background:#fff;color:#071a30;border:1px solid #cbd3dd}
+.pf-learn:hover{background:#eaf3fc}
+#welcome .pf-note{font-size:12px;line-height:1.6;max-width:43em;margin:16px 0 0;color:#536173}
+.pf-story{background:#fff;border:1px solid #dfe4ea;border-radius:14px;overflow:hidden;box-shadow:0 12px 36px #071a3010;min-width:0}
+.pf-story-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:18px 22px;border-bottom:1px solid #dfe4ea;font-size:14px;font-weight:700;color:#071a30}
+.pf-demo-label{font-size:11px;font-weight:500;color:#536173;text-align:right}
+.pf-chat{background:#f1f7fd;margin:22px;padding:20px;border-radius:9px;border:1px solid #d6e5f4}
+.pf-chat-label{font-size:11px;font-weight:700;color:#0a66c2;margin-bottom:8px}
+#welcome .pf-chat p{font-size:16px;font-weight:600;color:#071a30;line-height:1.55;margin:0}
+.pf-story-flow{padding:0 22px 12px;display:grid;gap:0}
+.pf-story-flow>div{display:flex;align-items:center;gap:14px;border-bottom:1px solid #e5e9ee;padding:15px 0;min-width:0}
+.pf-story-flow>div:last-child{border:0}
+.pf-step{display:grid;place-items:center;width:36px;height:36px;border-radius:6px;background:#eaf3fc;color:#0a66c2;font-size:13px;font-weight:750;flex:none}
+.pf-story-flow strong,.pf-story-flow small{display:block}
+.pf-story-flow strong{font-size:15px;color:#071a30}.pf-story-flow small{font-size:12px;color:#536173;margin-top:3px}
+.pf-story-bottom{padding:15px 22px;border-top:1px solid #dfe4ea;background:#f8fafc;font-size:12px;color:#536173}
+.pf-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:25px 0;border-top:1px solid #dfe4ea;border-bottom:1px solid #dfe4ea}
+.pf-benefits strong,.pf-benefits span{display:block}.pf-benefits strong{font-size:16px;color:#071a30;margin-bottom:6px}.pf-benefits span{font-size:14px;line-height:1.55;color:#536173}
+#connect-panel{scroll-margin-top:84px;padding:24px;margin:24px auto 32px;border-color:#dfe4ea}
+#connect-panel>h2{font-size:25px}
+.workspace-connected #welcome.pf-landing{display:none}
+.workspace-connected #workspace .primary-nav button.active{color:#084e99;background:#e2effc}
+.workspace-connected #calendar .heading{padding-bottom:12px;border-bottom:1px solid #dfe4ea}
+.workspace-connected #calendar .heading h2{font-weight:750}
+.workspace-connected #calendar .quick-actions>button:first-child{background:#071a30;border-color:#071a30}
+@media(max-width:899px){.pf-landing-top{grid-template-columns:1fr;gap:24px;padding:26px 0}.pf-benefits{gap:16px}.pf-story{max-width:620px;width:100%}}
+@media(max-width:599px){#welcome.pf-landing{margin:12px 0 14px}.pf-landing-top{padding:14px 0 22px;gap:22px}#welcome.pf-landing h1{font-size:clamp(34px,9vw,49px);margin-bottom:14px}.pf-kicker{margin-bottom:12px;font-size:10px}#welcome .pf-lead{font-size:16px;margin-bottom:18px}.pf-landing-actions{gap:10px}.pf-start,.pf-learn{min-height:48px;padding:11px 15px;max-width:100%;font-size:14px}.pf-benefits{grid-template-columns:1fr;gap:14px;padding:16px 0}.pf-benefits>div{border-bottom:1px solid #e5e9ee;padding-bottom:12px}.pf-benefits>div:last-child{border-bottom:0;padding-bottom:0}.pf-chat{margin:16px;padding:15px}.pf-story-top,.pf-story-bottom{padding:14px 16px}.pf-story-flow{padding:0 16px 8px}#connect-panel{padding:18px;margin:20px auto 24px}}
