@@ -20,5 +20,9 @@
       "type": "image/svg+xml",
       "purpose": "any"
     }
-  ]
+  ],
+  "postforge_release": {
+    "id": "20261207-updates",
+    "announcement": ""
+  }
 }

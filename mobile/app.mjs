@@ -473,8 +473,50 @@ async function recoverAction(){
 $("check-run").addEventListener("click",checkAction);
 $("recover-run").addEventListener("click",recoverAction);
 $("disconnect").addEventListener("click",async()=>{if(pending&&!await confirmAction("Disconnect workspace","A request may still be running. Disconnecting removes local tracking, not the GitHub workflow. Check workflow history before resubmitting.","Disconnect"))return;stopActionPoll();client=null;data=null;history.replaceState(null,"",hasSavedWorkspace()?"#login":"#signup");location.reload();});
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("./sw.js").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).catch(()=>{});
 
 
 // Read-only receipt refresh, only while the dashboard is visible and idle.
 setInterval(async()=>{if(document.hidden||busy||pending||!client||!data||$("action-dialog").open||["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)||!(data.delivery||[]).length)return;const active=client;busy=true;try{if(await active.headChanged()&&client===active)await load();else if(client===active)renderDelivery();}catch{/* Manual refresh remains available; never resubmit an action. */}finally{busy=false;}},60000);
+
+
+/* Read only public, same-origin metadata. Never reload automatically. */
+const installedRelease=document.querySelector('meta[name="postforge-build"]').content;
+let checkedReleaseAt=0,checkingRelease=false,availableRelease=null,dismissedRelease=null;
+$("installed-release").textContent=installedRelease;
+async function checkRelease(manual=false){
+ if(checkingRelease||(!manual&&(document.hidden||Date.now()-checkedReleaseAt<300000)))return;
+ checkingRelease=true;checkedReleaseAt=Date.now();
+ if(manual)$("release-status").textContent="Checking for updates…";
+ try{
+  const response=await fetch(new URL("./manifest.webmanifest",location.href),{cache:"no-store",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer"});
+  if(!response.ok)throw Error("Release information unavailable");
+  const raw=await response.text();if(raw.length>8192)throw Error("Release information too large");
+  const info=JSON.parse(raw).postforge_release;
+  if(!info||typeof info.id!=="string"||!/^[-a-zA-Z0-9._]{1,80}$/.test(info.id)||typeof info.announcement!=="string"||info.announcement.length>500)throw Error("Invalid release information");
+  availableRelease=info.id!==installedRelease?info.id:null;
+  const key=info.id+"\n"+info.announcement;
+  if((availableRelease||info.announcement)&&(manual||dismissedRelease!==key)){
+   $("release-heading").textContent=availableRelease?"A PostForge update is available":"PostForge announcement";
+   $("release-message").textContent=info.announcement||(availableRelease?"Save your work, then reopen the app to use the latest version.":"");
+   $("apply-release").hidden=!availableRelease;$("release-banner").hidden=false;$("release-banner").dataset.releaseKey=key;
+  }else{$("release-banner").hidden=true;}
+  $("release-status").textContent=availableRelease?"Update available":"You are on the current version.";
+ }catch{if(manual)$("release-status").textContent="Could not check for updates. Your workspace is unaffected.";}
+ finally{checkingRelease=false;}
+}
+$("check-release").addEventListener("click",()=>void checkRelease(true));
+$("dismiss-release").addEventListener("click",()=>{dismissedRelease=$("release-banner").dataset.releaseKey;$("release-banner").hidden=true;});
+$("apply-release").addEventListener("click",async()=>{
+ if(!availableRelease)return;
+ if(busy||pending){$("release-message").textContent="Wait until the current request has been verified before updating.";return;}
+ if(!await confirmAction("Update PostForge AI","Save any unsaved draft first. Updating reloads the app and may require you to unlock or reconnect. Your private repository, saved encrypted connection and scheduled posts are not changed.","Update app"))return;
+ if(busy||pending)return;
+ const url=new URL(location.href);url.searchParams.set("v",availableRelease);
+ if(document.body.classList.contains("workspace-connected"))url.hash=hasSavedWorkspace()?"#login":"#signup";
+ location.replace(url.href);
+});
+window.addEventListener("focus",()=>void checkRelease());
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)void checkRelease();});
+setInterval(()=>void checkRelease(),300000);
+void checkRelease();
