@@ -295,3 +295,93 @@ body:not(.workspace-connected) footer{text-align:center}
 .pf-release-banner>div:first-child{min-width:0}.pf-release-banner strong{font-size:14px}.pf-release-banner p{margin:4px 0 0;font-size:13px;overflow-wrap:anywhere}.pf-release-actions{display:flex;gap:7px;flex-wrap:wrap}.pf-release-actions button{min-height:40px;font-size:13px}
 .pf-release-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin-top:10px;font-size:11px;color:#536173}.pf-release-footer button{background:transparent;color:#0a66c2;border:0;padding:4px;font-size:12px;min-height:40px}.pf-release-footer code{overflow-wrap:anywhere}
 @media(max-width:719px){.pf-release-banner{align-items:flex-start;flex-direction:column;padding:12px}.pf-release-actions button{min-height:44px}}
+
+/* Compact product UI: one hero CTA, restrained brand palette, quieter workspace. */
+:root{--pf-canvas:#f7f9fc;--pf-accent:#0a66c2;--pf-navy:#071a30;--pf-border:#e1e6ed;--pf-muted:#536173}
+body{background:var(--pf-canvas)}
+header{border-bottom:1px solid var(--pf-border);box-shadow:none}
+body[data-auth-route=home]:not(.workspace-connected){background:#fff}
+#welcome.pf-landing{max-width:990px;padding:clamp(42px,8vw,104px) 12px 22px}
+.pf-entry{max-width:840px}
+#welcome.pf-landing h1{font-size:clamp(42px,7vw,84px);letter-spacing:-.06em;line-height:1.03;margin-bottom:22px}
+#welcome.pf-landing h1 span{color:#0a66c2}
+.pf-kicker{color:#536173;letter-spacing:.12em;margin:0 0 20px}
+#welcome .pf-lead{max-width:570px;font-size:clamp(16px,2vw,20px);line-height:1.55}
+.pf-landing-actions .pf-start{min-width:208px;min-height:52px;gap:14px;box-shadow:none}
+.pf-trust-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:40px auto 0;padding:22px 0 0;border-top:1px solid var(--pf-border);text-align:left}
+.pf-trust-strip strong,.pf-trust-strip span{display:block}
+.pf-trust-strip strong{font-size:14px;color:var(--pf-navy);margin-bottom:4px}
+.pf-trust-strip span{font-size:13px;color:var(--pf-muted);line-height:1.5}
+.pf-nav-login{border-color:transparent}
+.workspace-connected #notice.connection-note{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.workspace-connected #workspace>.page-stack>.panel{border-radius:10px;box-shadow:none;border:0;padding:20px;background:#fff}
+.workspace-connected .heading{margin:0 0 15px;align-items:center}
+.workspace-connected .heading h2,.workspace-connected #settings>h2{font-size:25px;line-height:1.2;letter-spacing:-.035em}
+.workspace-connected .heading p,.workspace-connected .page-subtitle{font-size:13px;line-height:1.45;margin:5px 0 0}
+.workspace-connected button{font-size:14px}
+.workspace-connected .secondary{background:white;border-color:#d6dde6;color:var(--pf-navy)}
+.workspace-connected .secondary:hover{background:#f2f6fb}
+.workspace-connected .workspace-overview{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f5f8fc;border:0;padding:12px;margin:0 0 12px}
+.workspace-connected .workspace-overview h3{font-size:14px;margin:0 0 3px}
+.workspace-connected .workspace-overview p{font-size:11px;line-height:1.45;margin:0}
+.workspace-connected .workspace-overview button{font-size:12px;white-space:normal;flex:0 1 auto;min-height:40px}
+.workspace-connected .metrics{gap:8px;margin:12px 0}
+.workspace-connected .metric{background:#fff;padding:10px;border-color:#e7ebf1;border-radius:8px}
+.workspace-connected .metric strong{font-size:24px;line-height:1.2;margin-top:4px}
+.workspace-connected .metric small{font-size:11px}
+.workspace-connected #calendar .quick-actions{gap:8px;margin:12px 0;padding:0 0 12px}
+.workspace-connected #calendar .quick-actions button{font-size:13px;padding:9px;min-height:44px}
+.workspace-connected .controls{margin:10px 0;gap:8px}
+.workspace-connected .controls label{font-size:12px;margin:0}
+.workspace-connected .controls input,.workspace-connected .controls select{min-height:42px;padding:8px}
+.workspace-connected .calendar-week{border-color:#e7ebf1;background:#fff}
+.workspace-connected .calendar-day{background:#f7f9fc;border:0}
+.workspace-connected .calendar-day[aria-pressed=true]{background:#0a66c2;color:white}
+.workspace-connected #research .connection-card{background:#f6f9fd;border:0;padding:14px;border-radius:10px;margin:0 0 16px}
+.workspace-connected #research .connection-card h3{font-size:17px;margin:0 0 12px}
+.workspace-connected #research .connection-card p{font-size:13px;line-height:1.5}
+.workspace-connected #research .connection-card .actions{gap:7px;margin:8px 0}
+.workspace-connected #research .chatgpt-connect-link{padding:11px 13px;font-size:14px;border-radius:8px}
+.workspace-connected .pf-guidance{background:#fff;border-color:#e1e6ed;font-size:13px;margin:10px 0}
+.workspace-connected #research .connection-card a:not(.chatgpt-connect-link){font-size:13px}
+.workspace-connected #research .connection-card button{white-space:normal;font-size:13px}
+.workspace-connected #research label{margin-bottom:12px;font-size:13px}
+.workspace-connected .row{gap:10px;padding:12px 0;align-items:center}
+.workspace-connected .rowbody strong,.workspace-connected .post-title-button{font-size:14px;line-height:1.45;font-weight:650}
+.workspace-connected .rowbody small{font-size:12px;line-height:1.4;margin-top:3px}
+.workspace-connected #draft-list .row button{font-size:12px;padding:7px 12px;min-height:44px}
+.workspace-connected .pf-settings-heading,.workspace-connected .pf-settings-group h3{font-size:12px;text-transform:uppercase;letter-spacing:.065em;color:#536173;margin:18px 0 6px}
+.workspace-connected .pf-settings-group{margin:12px 0}
+.workspace-connected .tool-list .tool-link{padding:11px 0}
+.workspace-connected .tool-link strong{font-size:14px}
+.workspace-connected .tool-link small{font-size:12px;line-height:1.4}
+.workspace-connected #connection{border:1px solid #e4e9ef;background:#f8fafc;padding:14px;border-radius:9px}
+.workspace-connected #connection-label{font-size:13px;line-height:1.45;margin-bottom:6px}
+.workspace-connected #access-explanation{font-size:13px;line-height:1.5}
+.workspace-connected #connection .actions{gap:7px}
+.workspace-connected #connection .actions button{font-size:13px}
+.workspace-connected #workspace .primary-nav button.active{background:#eaf3fc;color:#084e99}
+.workspace-connected footer{display:none}
+.workspace-connected[data-workspace-page=settings] footer{display:block}
+@media(max-width:719px){
+ body[data-auth-route=home]:not(.workspace-connected) #welcome.pf-landing{padding:clamp(32px,10vw,66px) 6px 22px}
+ #welcome.pf-landing h1{font-size:clamp(36px,10vw,52px);margin-bottom:18px}
+ #welcome .pf-lead{font-size:16px;margin-bottom:22px}
+ .pf-trust-strip{grid-template-columns:1fr;gap:11px;margin-top:28px;padding-top:16px;text-align:center}
+ .pf-trust-strip>div{display:flex;flex-direction:column;gap:0}
+ .pf-trust-strip strong{margin:0;font-size:13px}
+ .pf-trust-strip span{font-size:12px}
+ .workspace-connected main{padding:9px 9px calc(84px + env(safe-area-inset-bottom))}
+ .workspace-connected #workspace>.page-stack>.panel{padding:14px 13px;border-radius:8px}
+ .workspace-connected .heading h2,.workspace-connected #settings>h2{font-size:22px}
+ .workspace-connected .heading button{min-height:44px;padding:8px 12px}
+ .workspace-connected .workspace-overview{padding:10px}
+ .workspace-connected .workspace-overview button{min-height:44px;max-width:43%}
+ .workspace-connected .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .workspace-connected .controls input,.workspace-connected .controls select{font-size:16px}
+ .workspace-connected #calendar-rows .rowbody{flex:1 1 38%}
+ .workspace-connected .primary-nav button{min-height:58px;font-size:10px;border-top:0;box-shadow:none}
+ .workspace-connected #workspace .primary-nav button.active{box-shadow:inset 0 2px #0a66c2;border-radius:0;background:#eaf3fc}
+ .workspace-connected #workspace .primary-nav button svg{width:21px;height:21px}
+}
+@media(max-width:359px){.workspace-connected .workspace-overview{flex-wrap:wrap}.workspace-connected .workspace-overview button{max-width:100%;width:100%}.workspace-connected #calendar .quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
