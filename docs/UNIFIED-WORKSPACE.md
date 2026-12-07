@@ -11,29 +11,21 @@ If you prefer your own website, complete the visual GitHub Pages guide above bef
 
 Use Chrome or Edge on desktop, Chrome on Android or Safari on iOS. Install app / Add to Home Screen if offered; otherwise use the browser. No Python or local server needed. Self-host only the clean frontend as described above; never expose the private publishing repository. For your own site, use its actual Pages URL instead of the shared app links in this guide.
 
-## Step 8 — Connect the workspace
+## Step 8 — Connect your workspace with one token
 
-[![Create a read-only GitHub token](assets/v2-token-setup-form.svg)](https://github.com/settings/personal-access-tokens/new)
+[![Create a workspace GitHub token](assets/v2-token-setup-form.svg)](https://github.com/settings/personal-access-tokens/new?name=PostForge%20AI%20Workspace&contents=read&actions=write&expires_in=30)
 
-
-Choose your resource owner, Only select repositories, your private PostForge repository, short expiry, Contents read-only, Metadata read-only (automatic) and no Actions access. Copy privately.
+Select your resource owner, Only select repositories, your private PostForge repository, short expiry, Contents read-only, Metadata read-only (automatic), and Actions read/write. Leave other permissions at No access. Copy privately. A combined token can dispatch other workflows in this repository; save it only on a trusted personal device.
 
 [![Connect to your private workspace](assets/v2-workspace-connect-form.svg)](https://salamcircle.github.io/postforge-ai/mobile/)
 
+Enter owner/repository, token, main, and choose Remember encrypted connection with a unique device passphrase of at least 12 characters. Leave Start with editing enabled unticked for viewing mode. Never paste LinkedIn or AI keys.
 
-Enter owner/repository and the GitHub token, choose main and Connect. Optional encrypted remember-me requires a unique device passphrase of at least 12 characters. Never paste LinkedIn or AI provider keys into the app.
+## Step 9 — Enable or disable editing
 
-## Step 9 — Optional: editing, drafts and approvals
+[![Enable editing with the same passphrase](assets/v2-edit-session-form.svg)](https://salamcircle.github.io/postforge-ai/mobile/)
 
-[![Create a separate editing token](assets/v2-editing-setup-form.svg)](https://github.com/settings/personal-access-tokens/new)
-
-
-Restrict the token to the same repository; Contents read-only and Actions read/write. Actions write may dispatch other workflows in that repository, so use a short expiry.
-
-[![Authorize temporary editing](assets/v2-edit-session-form.svg)](https://salamcircle.github.io/postforge-ai/mobile/)
-
-
-More → Workspace settings → Enable editing → enter editing token → select duration → Authorize editing. Return to read only when done.
+More → Workspace settings → Enable editing → enter the same device passphrase → Enable editing. No second token or app timer. Disable editing in one click; disconnect or reload returns to viewing mode. GitHub expiry and revocation still apply. The toggle is not a GitHub permission boundary; an already submitted workflow may continue. Existing read-only tokens still work for viewing; change their GitHub permissions to Actions read/write or choose the optional advanced separate-token mode.
 
 [![Create a draft](assets/v2-compose-form.svg)](https://salamcircle.github.io/postforge-ai/mobile/)
 
@@ -46,4 +38,4 @@ Save draft only. Use Approval to inspect exact content, sources, image and sched
 
 ## Restore access after an update or token expiry
 
-Use the original official installed app or browser profile. A token saved only in memory is lost on reload; encrypted saved connections are device/browser-specific. If the login vault is missing or a token has expired, choose Log in → Reconnect existing workspace, then open the token permissions guide. Reuse your existing private repository and create a replacement fine-grained token with Contents read-only, Metadata read-only and no Actions permission. Save an encrypted connection on a trusted device if desired. No repeat LinkedIn setup is required. Revoke an old token once it is confirmed unused. Do not clear browser data to troubleshoot an update. The separate editing token remains optional.
+Use the original official installed app or browser profile. A token saved only in memory is lost on reload; encrypted saved connections are device/browser-specific. If the login vault is missing or a token has expired, choose Log in → Reconnect existing workspace, then open the token permissions guide. Reuse your existing private repository and create a replacement fine-grained token with Contents read-only, Metadata read-only and Actions read/write for editing. Save an encrypted connection on a trusted device if desired. No repeat LinkedIn setup is required. Revoke an old token once it is confirmed unused. Do not clear browser data to troubleshoot an update. The advanced separate-token mode remains optional.
