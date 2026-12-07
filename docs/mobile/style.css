@@ -188,3 +188,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 header{z-index:50}
 @media(min-width:900px){#workspace>.primary-nav{background:#f7f8fa}}
 @media(max-width:719px){#workspace>.primary-nav{background:#fff}}
+
+/* Keep long action labels within very narrow mobile panels; avoid viewport expansion. */
+@media(max-width:719px){
+  #workspace button,#workspace a.chatgpt-connect-link,#workspace .tool-link{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+  #workspace .connection-card,#workspace .advanced,#workspace fieldset,#workspace form,#workspace label{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  #workspace .actions{min-width:0}
+  #workspace .primary-nav button{min-width:0;overflow-wrap:normal}
+  #workspace .primary-nav .nav-count{left:auto;right:2px}
+  #workspace .chatgpt-hero>div{min-width:0}
+  #workspace .calendar-week-heading strong{min-width:0;overflow-wrap:anywhere}
+  #workspace .calendar-week-heading .secondary{flex-shrink:0}
+}
