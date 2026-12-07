@@ -106,7 +106,7 @@ def main():
                 page.locator('[data-tab="settings"]').click()
                 expect(page.locator("#settings")).to_be_visible()
             page.goto("http://127.0.0.1:"+str(server.server_port)+"/")
-            expect(page.locator("#installed-release")).to_have_text("20261207-compact")
+            expect(page.locator("#installed-release")).to_have_text("20261207-recovery")
             expect(page.locator("#release-status")).to_have_text("You are on the current version.")
             expect(page.locator("#release-banner")).to_be_hidden()
             assert not calls
@@ -131,7 +131,7 @@ def main():
             expect(page.locator("#connect-panel")).to_be_hidden()
             assert not calls
             expect(page.locator("#auth-nav a[href='#login']")).to_be_visible()
-            expect(page.locator('link[rel="stylesheet"]')).to_have_attribute("href","./style.css?v=20261207-compact")
+            expect(page.locator('link[rel="stylesheet"]')).to_have_attribute("href","./style.css?v=20261207-recovery")
             for width in (1440, 768, 390, 320):
                 page.set_viewport_size({"width":width,"height":844})
                 expect(page.locator("#welcome .pf-start")).to_be_visible()
@@ -140,10 +140,16 @@ def main():
             page.locator("#auth-nav a[href='#login']").click()
             expect(page.locator("#auth-login")).to_be_visible()
             expect(page.locator("#no-saved-workspace")).to_be_visible()
+            expect(page.locator("#no-saved-workspace")).to_contain_text("Try your original installed app first")
             expect(page.locator("#connect-form")).to_be_hidden()
             expect(page.locator("#welcome")).to_be_hidden()
             page.locator("#auth-nav a[href='#signup']").click()
             expect(page.locator("#auth-signup")).to_be_visible()
+            page.locator("#token-guide summary").click()
+            expect(page.locator("#token-guide")).to_contain_text("Contents: Read-only")
+            expect(page.locator("#token-guide")).to_contain_text("Actions read/write")
+            expect(page.locator("#token-guide").get_by_role("link",name="Create login token",exact=False)).to_be_visible()
+            page.locator("#token-guide summary").click()
             expect(page.locator("#auth-login")).to_be_hidden()
             expect(page.locator("#connect-panel")).to_be_visible()
             assert not calls

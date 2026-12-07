@@ -43,3 +43,7 @@ Save draft only. Use Approval to inspect exact content, sources, image and sched
 [![Open AI and automation setup](assets/unified-nav-automation.svg)](UNIFIED-AUTOMATION.md)
 
 [![Return to complete setup](assets/unified-nav-home.svg)](UNIFIED-SETUP.md)
+
+## Restore access after an update or token expiry
+
+Use the original official installed app or browser profile. A token saved only in memory is lost on reload; encrypted saved connections are device/browser-specific. If the login vault is missing or a token has expired, choose Log in → Reconnect existing workspace, then open the token permissions guide. Reuse your existing private repository and create a replacement fine-grained token with Contents read-only, Metadata read-only and no Actions permission. Save an encrypted connection on a trusted device if desired. No repeat LinkedIn setup is required. Revoke an old token once it is confirmed unused. Do not clear browser data to troubleshoot an update. The separate editing token remains optional.
