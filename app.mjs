@@ -397,19 +397,32 @@ for(const b of document.querySelectorAll("[data-tab],[data-go]"))b.addEventListe
 async function refresh(){if(busy)return;busy=true;try{await load();}catch(e){note(e.message,true);}finally{busy=false;}}
 for(const id of ["start","days"])$(id).addEventListener("change",refresh);$("refresh").addEventListener("click",refresh);$("approval-refresh").addEventListener("click",refresh);$("settings-refresh").addEventListener("click",refresh);
 function fillBrand(){const brand=data.brief.brand||{};for(const k of ["name","audience","voice","goals","pillars","avoid"])$("brand-form").elements[k].value=Array.isArray(brand[k])?brand[k].join("\n"):brand[k]||"";}
-function showVault(){try{$("unlock-panel").hidden=!localStorage.getItem(VAULT);}catch{$("unlock-panel").hidden=true;}}
+function hasSavedWorkspace(){try{return Boolean(localStorage.getItem(VAULT));}catch{return false;}}
+function renderAuth(){
+ if(document.body.classList.contains("workspace-connected"))return;
+ const saved=hasSavedWorkspace(),hash=location.hash;
+ const route=hash==="#home"?"home":hash==="#login"?"login":hash==="#signup"?"signup":saved?"login":"home";
+ $("welcome").hidden=route!=="home";$("connect-panel").hidden=route==="home";
+ $("auth-login").hidden=route!=="login";$("auth-signup").hidden=route!=="signup";
+ $("unlock-panel").hidden=!saved;$("no-saved-workspace").hidden=saved;
+ document.body.dataset.authRoute=route;
+ for(const a of document.querySelectorAll("#auth-nav a")){if(a.getAttribute("href")==="#"+route)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");}
+}
+function showVault(){renderAuth();}
+window.addEventListener("hashchange",()=>{if(!document.body.classList.contains("workspace-connected")){renderAuth();window.scrollTo(0,0);}});
+
 $("remember").addEventListener("change",()=>{$("vault-fields").hidden=!$("remember").checked;for(const id of ["vault-pass","vault-repeat"])$(id).required=$("remember").checked;});
 $("enable-write").addEventListener("change",()=>{if($("enable-write").checked){$("remember").checked=false;$("remember").dispatchEvent(new Event("change"));}$("remember").disabled=$("enable-write").checked;$("direct-duration-field").hidden=!$("enable-write").checked;});
 async function connect(credential,write=false){
  proPlan=[];$("pro-form").elements.automation.value="review";$("automation-help").textContent="Save drafts for review. No post is published.";clearImagePreview();stopActionPoll();if(repoName&&repoName!==credential.repo){pending=null;pendingMeta=null;$("action-panel").hidden=true;}repoName=credential.repo;$("chatgpt-mode").value="draft";$("chatgpt-live-consent").checked=false;$("chatgpt-copy-status").textContent="";writeEnabled=write;client=new Client(repoName,credential.token,credential.branch);readClient=write?null:client;if(write)startEditClock(editDeadline(Number($("direct-duration").value)));await load();fillBrand();$("connect-panel").hidden=true;$("connection").hidden=false;$("workspace").hidden=false;document.body.classList.add("workspace-connected");tab("calendar");connectionStatus();applyPreferences();$("runs-link").href="https://github.com/"+repoName.split("/").map(encodeURIComponent).join("/")+"/actions/workflows/mobile-studio.yml";note("Connected to recognised PostForge installation. Data stays in your private repository.");
 }
-function failed(err){proPlan=[];clearImagePreview();clearTimeout(editTimer);editUntil=0;writeEnabled=false;client=null;readClient=null;data=null;$("workspace").hidden=true;$("connection").hidden=true;$("connect-panel").hidden=false;document.body.classList.remove("workspace-connected");note(err.message,true);}
+function failed(err){proPlan=[];clearImagePreview();clearTimeout(editTimer);editUntil=0;writeEnabled=false;client=null;readClient=null;data=null;$("workspace").hidden=true;$("connection").hidden=true;$("connect-panel").hidden=false;document.body.classList.remove("workspace-connected");renderAuth();note(err.message,true);}
 $("connect-form").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;busy=true;const credential={repo:$("repo").value.trim(),token:$("access").value.trim(),branch:$("branch").value};const remember=$("remember").checked,write=$("enable-write").checked,password=$("vault-pass").value,repeat=$("vault-repeat").value;
  $("access").value="";$("vault-pass").value="";$("vault-repeat").value="";
  try{if(remember&&(write||password!==repeat||password.length<12))throw Error("Use a matching separate passphrase of at least 12 characters and read-only access.");await connect(credential,write);if(remember){try{localStorage.setItem(VAULT,await seal(credential,password));showVault();note("Connected. Encrypted device unlock saved; use Disconnect to lock.");}catch{note("Connected, but the encrypted connection could not be saved.",true);}}}catch(err){failed(err);}finally{busy=false;}
 });
 $("unlock-form").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;busy=true;const password=$("unlock-pass").value;$("unlock-pass").value="";try{const credential=await unseal(localStorage.getItem(VAULT),password);await connect(credential,false);}catch(err){failed(err);}finally{busy=false;}});
-$("forget").addEventListener("click",async()=>{if(await confirmAction("Forget saved connection","Remove both encrypted authorizations from this device. Revoke their tokens in GitHub if needed.","Forget")){try{localStorage.removeItem(VAULT);localStorage.removeItem(EDIT_VAULT);localStorage.removeItem(PREFERENCES);showVault();note("Saved connection removed from this browser. Revoke its token in GitHub if needed.");}catch{note("Unable to clear browser storage.",true);}}});
+$("forget").addEventListener("click",async()=>{if(await confirmAction("Forget saved connection","Remove both encrypted authorizations from this device. Revoke their tokens in GitHub if needed.","Forget")){try{localStorage.removeItem(VAULT);localStorage.removeItem(EDIT_VAULT);localStorage.removeItem(PREFERENCES);history.replaceState(null,"","#signup");showVault();note("Saved connection removed from this browser. Revoke its token in GitHub if needed.");}catch{note("Unable to clear browser storage.",true);}}});
 showVault();
 async function checkAction(){
  if(busy||!pending||!client)return;
@@ -459,7 +472,7 @@ async function recoverAction(){
 }
 $("check-run").addEventListener("click",checkAction);
 $("recover-run").addEventListener("click",recoverAction);
-$("disconnect").addEventListener("click",async()=>{if(pending&&!await confirmAction("Disconnect workspace","A request may still be running. Disconnecting removes local tracking, not the GitHub workflow. Check workflow history before resubmitting.","Disconnect"))return;stopActionPoll();client=null;data=null;location.reload();});
+$("disconnect").addEventListener("click",async()=>{if(pending&&!await confirmAction("Disconnect workspace","A request may still be running. Disconnecting removes local tracking, not the GitHub workflow. Check workflow history before resubmitting.","Disconnect"))return;stopActionPoll();client=null;data=null;history.replaceState(null,"",hasSavedWorkspace()?"#login":"#signup");location.reload();});
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("./sw.js").catch(()=>{});
 
 
