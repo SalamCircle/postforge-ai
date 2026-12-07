@@ -179,3 +179,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   #review-actions button{white-space:normal}
 }
 @media(max-width:359px){#calendar .quick-actions{grid-template-columns:1fr}}
+
+/* Keep persistent navigation above content during tab changes and viewport resize. */
+#workspace{isolation:isolate}
+#workspace>.primary-nav{z-index:40;isolation:isolate}
+#workspace>.page-stack{position:relative;z-index:0;min-width:0}
+#workspace>.action-panel{z-index:1}
+header{z-index:50}
+@media(min-width:900px){#workspace>.primary-nav{background:#f7f8fa}}
+@media(max-width:719px){#workspace>.primary-nav{background:#fff}}

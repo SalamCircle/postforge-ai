@@ -190,6 +190,7 @@ def main():
                 assert not page.evaluate("document.documentElement.scrollWidth > innerWidth"), f"Calendar overflow at {width}px"
                 expect(page.locator(".primary-nav")).to_be_visible()
                 for tab in ("drafts","approval","research","settings","calendar"):
+                    print(f"Checking {width}px: {tab}", flush=True)
                     page.locator(f'[data-tab="{tab}"]').click()
                     expect(page.locator("#"+tab)).to_be_visible()
                     assert page.locator("[data-page]:visible").count()==1
