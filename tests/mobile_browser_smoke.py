@@ -107,15 +107,25 @@ def main():
                 expect(page.locator("#settings")).to_be_visible()
             page.goto("http://127.0.0.1:"+str(server.server_port)+"/")
             expect(page.locator("#pf-landing-title")).to_contain_text("From a chat")
-            expect(page.locator(".pf-demo-label")).to_have_text("Workflow example")
-            expect(page.locator('link[rel="stylesheet"]')).to_have_attribute("href","./style.css?v=20261207-landing")
+            expect(page.locator("#connect-panel")).to_be_hidden()
+            assert not calls
+            expect(page.locator("#auth-nav a[href='#login']")).to_be_visible()
+            expect(page.locator('link[rel="stylesheet"]')).to_have_attribute("href","./style.css?v=20261207-auth")
             for width in (1440, 768, 390, 320):
                 page.set_viewport_size({"width":width,"height":844})
                 expect(page.locator("#welcome .pf-start")).to_be_visible()
                 assert page.evaluate("document.documentElement.scrollWidth") <= width+1, f"Landing overflow at {width}px"
             page.set_viewport_size({"width":390,"height":844})
-            page.locator("#welcome .pf-start").click()
+            page.locator("#auth-nav a[href='#login']").click()
+            expect(page.locator("#auth-login")).to_be_visible()
+            expect(page.locator("#no-saved-workspace")).to_be_visible()
+            expect(page.locator("#connect-form")).to_be_hidden()
+            expect(page.locator("#welcome")).to_be_hidden()
+            page.locator("#auth-nav a[href='#signup']").click()
+            expect(page.locator("#auth-signup")).to_be_visible()
+            expect(page.locator("#auth-login")).to_be_hidden()
             expect(page.locator("#connect-panel")).to_be_visible()
+            assert not calls
 
             page.locator("#repo").fill("owner/private")
             page.locator("#access").fill(TOKEN)
@@ -322,6 +332,8 @@ def main():
             settings()
             page.locator("#disconnect").click()
             expect(page.locator("#unlock-panel")).to_be_visible()
+            expect(page.locator("#welcome")).to_be_hidden()
+            expect(page.locator("#connect-form")).to_be_hidden()
             page.locator("#unlock-pass").fill("wrong separate passphrase")
             page.get_by_role("button",name="Unlock workspace").click()
             expect(page.locator("#notice")).to_contain_text("Cannot unlock")
@@ -383,6 +395,7 @@ def main():
             page.locator("#forget").click()
             confirm()
             expect(page.locator("#unlock-panel")).to_be_hidden()
+            expect(page.locator("#auth-signup")).to_be_visible()
             if page.evaluate("localStorage.length || sessionStorage.length"):
                 raise RuntimeError("Saved vault not cleared")
             add("scripts/pro_assistant.py","# pro")
