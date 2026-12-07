@@ -183,6 +183,18 @@ def main():
             page.set_viewport_size({"width":1280,"height":800})
             assert page.locator(".primary-nav").evaluate("(e)=>getComputedStyle(e).position")== "sticky"
             assert not page.evaluate("document.documentElement.scrollWidth > innerWidth")
+            assert page.locator(".primary-nav").evaluate("(e)=>getComputedStyle(e).flexDirection") == "column"
+            assert page.locator("#workspace").evaluate("(e)=>getComputedStyle(e).display") == "grid"
+            for width in (1440, 1024, 768, 390, 360, 320):
+                page.set_viewport_size({"width":width,"height":844})
+                assert not page.evaluate("document.documentElement.scrollWidth > innerWidth"), f"Calendar overflow at {width}px"
+                expect(page.locator(".primary-nav")).to_be_visible()
+                for tab in ("drafts","approval","research","settings","calendar"):
+                    page.locator(f'[data-tab="{tab}"]').click()
+                    expect(page.locator("#"+tab)).to_be_visible()
+                    assert page.locator("[data-page]:visible").count()==1
+                    assert not page.evaluate("document.documentElement.scrollWidth > innerWidth"), f"{tab} overflow at {width}px"
+                assert page.locator(".primary-nav").evaluate("(e)=>getComputedStyle(e).position") == ("fixed" if width < 720 else "sticky")
             page.set_viewport_size({"width":390,"height":844})
             ref_unavailable=True
             page.locator("#refresh").click()
