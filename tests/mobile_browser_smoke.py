@@ -106,7 +106,7 @@ def main():
                 page.locator('[data-tab="settings"]').click()
                 expect(page.locator("#settings")).to_be_visible()
             page.goto("http://127.0.0.1:"+str(server.server_port)+"/")
-            expect(page.locator("#installed-release")).to_have_text("20261207-updates")
+            expect(page.locator("#installed-release")).to_have_text("20261207-compact")
             expect(page.locator("#release-status")).to_have_text("You are on the current version.")
             expect(page.locator("#release-banner")).to_be_hidden()
             assert not calls
@@ -125,10 +125,13 @@ def main():
             assert not calls
 
             expect(page.locator("#pf-landing-title")).to_contain_text("From a chat")
+            assert page.get_by_role("link",name="Log in",exact=True).count()==1
+            assert page.locator("#welcome .pf-landing-actions a").count()==1
+            expect(page.locator("#welcome .pf-start")).to_contain_text("Get started free")
             expect(page.locator("#connect-panel")).to_be_hidden()
             assert not calls
             expect(page.locator("#auth-nav a[href='#login']")).to_be_visible()
-            expect(page.locator('link[rel="stylesheet"]')).to_have_attribute("href","./style.css?v=20261207-updates")
+            expect(page.locator('link[rel="stylesheet"]')).to_have_attribute("href","./style.css?v=20261207-compact")
             for width in (1440, 768, 390, 320):
                 page.set_viewport_size({"width":width,"height":844})
                 expect(page.locator("#welcome .pf-start")).to_be_visible()
@@ -157,6 +160,12 @@ def main():
                 raise
             expect(page.locator("#connection-label")).to_contain_text("V2 (")
             expect(page.locator("#edition-title")).to_have_text("PostForge AI v2 PRO")
+            assert page.locator("#draft-list").evaluate("(e)=>e.children.length")==0
+            assert page.locator("#published-list").evaluate("(e)=>e.children.length")==0
+            assert page.locator("#chatgpt-activity").evaluate("(e)=>e.children.length")==0
+            page.locator('[data-tab="drafts"]').click()
+            assert page.locator("#draft-list").evaluate("(e)=>e.children.length")>0
+            page.locator('[data-tab="calendar"]').click()
             settings()
             page.locator('#settings [data-go="integrations"]').click()
             expect(page.locator("#integrations")).to_be_visible()
