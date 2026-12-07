@@ -20,7 +20,7 @@ The Unified Edition source passed offline release checks. On the official reposi
 
 [![Optional website hosting](docs/assets/unified-hosting-nav.svg)](docs/UNIFIED-HOSTING.md)
 
-The hosted dashboard is already available; self-hosting is optional. To host your own copy, make a second, **Public** copy of this clean template, then choose **Settings → Pages → Deploy from a branch → main → / (root) → Save**. The root entry opens the static dashboard. Never use that public copy as your publishing workspace or add private records or secrets. It includes already-public engine source; for frontend-only hosting use the [website-template branch](https://github.com/SalamCircle/postforge-ai/tree/website-template) or the frontend ZIP from [Releases](https://github.com/SalamCircle/postforge-ai/releases).
+The official hosted dashboard is the recommended permanent PWA installation. Compatible frontend updates are delivered at the same URL after deployment. Independent self-hosted copies require their own update process. See [continuous updates](docs/CONTINUOUS-UPDATES.md). Self-hosting is optional. To host your own copy, make a second, **Public** copy of this clean template, then choose **Settings → Pages → Deploy from a branch → main → / (root) → Save**. The root entry opens the static dashboard. Never use that public copy as your publishing workspace or add private records or secrets. It includes already-public engine source; for frontend-only hosting use the [website-template branch](https://github.com/SalamCircle/postforge-ai/tree/website-template) or the frontend ZIP from [Releases](https://github.com/SalamCircle/postforge-ai/releases).
 
 ## Connect ChatGPT
 

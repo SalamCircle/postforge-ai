@@ -1,8 +1,10 @@
 # Step 7 — Publish your own web dashboard (optional)
 
-**Already using the trusted hosted app? Skip hosting entirely.**
+**Recommended: install the official hosted app once. Compatible frontend updates and announcements are delivered through the official URL. Skip self-hosting entirely.**
 
 [![Open existing hosted PostForge AI app](assets/unified-nav-app.svg)](https://salamcircle.github.io/postforge-ai/mobile/)
+
+Independent self-hosted copies do not receive official updates automatically. See [continuous updates](CONTINUOUS-UPDATES.md) for safe updates and migration.
 
 If you want your own website, copy the clean official template a second time as a **separate public website repository**, then enable GitHub Pages. No ZIP extraction, manual file upload, custom deployment workflow, local server or paid hosting is needed. Your publishing repository remains private.
 

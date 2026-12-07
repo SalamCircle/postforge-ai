@@ -1,0 +1,48 @@
+name: Deploy official PostForge web app (verified)
+on:
+  push:
+    branches: [main]
+    paths: ['docs/mobile/**', 'scripts/build_hosted_frontend.py', '.github/workflows/deploy-hosted-app.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: postforge-hosted-pages
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'SalamCircle/postforge-ai' && !github.event.repository.private && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/core-verify.yml
+    permissions:
+      contents: read
+  build:
+    needs: verify
+    if: github.repository == 'SalamCircle/postforge-ai' && !github.event.repository.private && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build allowlisted static site
+        run: python3 scripts/build_hosted_frontend.py _site
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: _site
+  deploy:
+    needs: build
+    if: github.repository == 'SalamCircle/postforge-ai' && !github.event.repository.private && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to existing official Pages URL
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e

@@ -106,11 +106,29 @@ def main():
                 page.locator('[data-tab="settings"]').click()
                 expect(page.locator("#settings")).to_be_visible()
             page.goto("http://127.0.0.1:"+str(server.server_port)+"/")
+            expect(page.locator("#installed-release")).to_have_text("20261207-updates")
+            expect(page.locator("#release-status")).to_have_text("You are on the current version.")
+            expect(page.locator("#release-banner")).to_be_hidden()
+            assert not calls
+            def release_fixture(route):
+                route.fulfill(status=200,content_type="application/json",body=json.dumps({"postforge_release":{"id":"test-new-release","announcement":"Test announcement only"}}))
+            page.route("**/manifest.webmanifest",release_fixture)
+            page.locator("#check-release").click()
+            expect(page.locator("#release-heading")).to_have_text("A PostForge update is available")
+            expect(page.locator("#release-message")).to_have_text("Test announcement only")
+            page.locator("#apply-release").click()
+            expect(page.locator("#action-dialog")).to_be_visible()
+            page.locator("#confirm-cancel").click()
+            page.locator("#dismiss-release").click()
+            expect(page.locator("#release-banner")).to_be_hidden()
+            page.unroute("**/manifest.webmanifest",release_fixture)
+            assert not calls
+
             expect(page.locator("#pf-landing-title")).to_contain_text("From a chat")
             expect(page.locator("#connect-panel")).to_be_hidden()
             assert not calls
             expect(page.locator("#auth-nav a[href='#login']")).to_be_visible()
-            expect(page.locator('link[rel="stylesheet"]')).to_have_attribute("href","./style.css?v=20261207-auth")
+            expect(page.locator('link[rel="stylesheet"]')).to_have_attribute("href","./style.css?v=20261207-updates")
             for width in (1440, 768, 390, 320):
                 page.set_viewport_size({"width":width,"height":844})
                 expect(page.locator("#welcome .pf-start")).to_be_visible()
