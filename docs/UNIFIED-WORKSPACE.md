@@ -13,9 +13,20 @@ Use Chrome or Edge on desktop, Chrome on Android or Safari on iOS. Install app /
 
 ## Step 8 — Connect your workspace with one token
 
-[![Create a workspace GitHub token](assets/v2-token-setup-form.svg)](https://github.com/settings/personal-access-tokens/new?name=PostForge%20AI%20Workspace&contents=read&actions=write&expires_in=30)
+**[Create your GitHub workspace token — suggested permissions prefilled](https://github.com/settings/personal-access-tokens/new?name=PostForge%20AI%20Workspace&description=Private%20PostForge%20workspace%20access&contents=read&actions=write&expires_in=30)**
 
-Select your resource owner, Only select repositories, your private PostForge repository, short expiry, Contents read-only, Metadata read-only (automatic), and Actions read/write. Leave other permissions at No access. Copy privately. A combined token can dispatch other workflows in this repository; save it only on a trusted personal device.
+[![Illustrative GitHub token form: select one private repository and review the required permissions](assets/v2-token-setup-form.svg)](https://github.com/settings/personal-access-tokens/new?name=PostForge%20AI%20Workspace&description=Private%20PostForge%20workspace%20access&contents=read&actions=write&expires_in=30)
+
+The link opens GitHub's fine-grained token form with a suggested name, description, 30-day expiry, Contents read and Actions write. Metadata read is automatic. You must still select the correct resource owner and **Only select repositories → your own private PostForge repository**.
+
+| Repository permission | Required selection |
+| --- | --- |
+| Contents | Read-only |
+| Metadata | Read-only (automatic) |
+| Actions | Read and write |
+| All other permissions | No access |
+
+Review the settings, generate the token and copy it privately. No second token is needed for normal editing. A combined token can dispatch other workflows in this repository; use a trusted device and short expiry. GitHub may require organisation approval. The illustration is a guide, not a live screenshot.
 
 [![Connect to your private workspace](assets/v2-workspace-connect-form.svg)](https://salamcircle.github.io/postforge-ai/mobile/)
 
@@ -38,4 +49,4 @@ Save draft only. Use Approval to inspect exact content, sources, image and sched
 
 ## Restore access after an update or token expiry
 
-Use the original official installed app or browser profile. A token saved only in memory is lost on reload; encrypted saved connections are device/browser-specific. If the login vault is missing or a token has expired, choose Log in → Reconnect existing workspace, then open the token permissions guide. Reuse your existing private repository and create a replacement fine-grained token with Contents read-only, Metadata read-only and Actions read/write for editing. Save an encrypted connection on a trusted device if desired. No repeat LinkedIn setup is required. Revoke an old token once it is confirmed unused. Do not clear browser data to troubleshoot an update. The advanced separate-token mode remains optional.
+Use the original official installed app or browser profile. A token saved only in memory is lost on reload; encrypted saved connections are device/browser-specific. If the login vault is missing or a token has expired, choose Log in → Reconnect existing workspace, then open the token permissions guide. Reuse your existing private repository and [create a replacement fine-grained token with the same suggested permissions](https://github.com/settings/personal-access-tokens/new?name=PostForge%20AI%20Workspace&description=Private%20PostForge%20workspace%20access&contents=read&actions=write&expires_in=30). Save an encrypted connection on a trusted device if desired. No repeat LinkedIn setup is required. Revoke an old token once it is confirmed unused. Do not clear browser data to troubleshoot an update. The advanced separate-token mode remains optional.

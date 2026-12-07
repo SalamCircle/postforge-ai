@@ -106,7 +106,7 @@ def main():
                 page.locator('[data-tab="settings"]').click()
                 expect(page.locator("#settings")).to_be_visible()
             page.goto("http://127.0.0.1:"+str(server.server_port)+"/")
-            expect(page.locator("#installed-release")).to_have_text("20261207-single-token")
+            expect(page.locator("#installed-release")).to_have_text("20261207-landing-guide")
             expect(page.locator("#release-status")).to_have_text("You are on the current version.")
             expect(page.locator("#release-banner")).to_be_hidden()
             assert not calls
@@ -131,7 +131,7 @@ def main():
             expect(page.locator("#connect-panel")).to_be_hidden()
             assert not calls
             expect(page.locator("#auth-nav a[href='#login']")).to_be_visible()
-            expect(page.locator('link[rel="stylesheet"]')).to_have_attribute("href","./style.css?v=20261207-single-token")
+            expect(page.locator('link[rel="stylesheet"]')).to_have_attribute("href","./style.css?v=20261207-landing-guide")
             for width in (1440, 768, 390, 320):
                 page.set_viewport_size({"width":width,"height":844})
                 expect(page.locator("#welcome .pf-start")).to_be_visible()
@@ -148,7 +148,14 @@ def main():
             page.locator("#token-guide summary").click()
             expect(page.locator("#token-guide")).to_contain_text("Contents: Read-only")
             expect(page.locator("#token-guide")).to_contain_text("Actions: Read and write")
-            expect(page.locator("#token-guide").get_by_role("link",name="Create workspace token",exact=False)).to_be_visible()
+            expect(page.locator("#workspace-token-link")).to_be_visible()
+            expect(page.locator("#workspace-token-link")).to_have_attribute("href", "https://github.com/settings/personal-access-tokens/new?name=PostForge%20AI%20Workspace&description=Private%20PostForge%20workspace%20access&contents=read&actions=write&expires_in=30")
+            expect(page.locator("#token-guide")).to_contain_text("Only select repositories")
+            expect(page.locator("#token-guide")).to_contain_text("Metadata: Read-only (automatic)")
+            for width in (320, 390, 768, 1440):
+                page.set_viewport_size({"width":width,"height":844})
+                assert page.evaluate("document.documentElement.scrollWidth") <= width+1, f"Token guide overflow at {width}px"
+            page.set_viewport_size({"width":390,"height":844})
             page.locator("#token-guide summary").click()
             expect(page.locator("#auth-login")).to_be_hidden()
             expect(page.locator("#connect-panel")).to_be_visible()
