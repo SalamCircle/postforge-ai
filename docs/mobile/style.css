@@ -140,3 +140,42 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   .quick-actions button{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){button{transition:none}}
+
+
+/* Compact publishing workspace: distinguish navigation, content and actions. */
+.primary-nav button.active{font-weight:700}
+#calendar .quick-actions{padding-bottom:14px;border-bottom:1px solid var(--line)}
+#calendar .controls{align-items:end}
+#calendar .section-heading{margin-top:20px}
+#calendar .calendar-week-heading strong{font-size:15px}
+#calendar-rows .row,.published-card{background:#fff}
+#calendar-rows .row:focus-within,.approval-item:focus-visible{outline-offset:2px}
+#calendar .rowbody strong,.post-title-button{line-height:1.45}
+.review-copy,.post-text{line-height:1.65}
+#compose .actions,#review-actions{gap:10px}
+#post-dialog,#action-dialog{max-width:calc(100vw - 24px)}
+#workspace .page-stack{min-width:0}
+#workspace .page-stack .panel{min-width:0}
+#workspace .actions>*{max-width:100%}
+#workspace .tool-link{min-width:0}
+#workspace .tool-link>span:first-child{min-width:0;overflow-wrap:anywhere}
+@media(min-width:900px){
+  #workspace>.primary-nav{border:0;background:transparent;padding:4px;gap:5px}
+  #workspace>.primary-nav button{min-height:48px}
+  #workspace>.primary-nav button.active{background:#e5effa}
+  #calendar .heading h2{font-size:28px}
+  #calendar .controls{grid-template-columns:minmax(0,1.1fr) minmax(0,.7fr) minmax(0,1fr) minmax(0,1.5fr)}
+  #calendar .calendar-day{min-height:74px}
+}
+@media(max-width:719px){
+  #calendar .heading h2{font-size:23px}
+  #calendar .quick-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #calendar .quick-actions button{white-space:normal;min-width:0}
+  #calendar .controls label{min-width:0}
+  #calendar .calendar-day{min-width:0}
+  #calendar .calendar-week-footer{flex-wrap:wrap}
+  #calendar-rows .rowbody{flex:1 1 calc(100% - 66px)}
+  #calendar-rows .row>.secondary{margin-left:auto}
+  #review-actions button{white-space:normal}
+}
+@media(max-width:359px){#calendar .quick-actions{grid-template-columns:1fr}}
