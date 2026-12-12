@@ -35,7 +35,9 @@ jobs:
           PY
       - if: steps.due.outputs.eligible == 'true'
         run: python3 -m pip install -r requirements.txt
-      # Tests run independently in the Tests workflow; they must not inherit TIMED_ONLY.
+      - if: steps.due.outputs.eligible == 'true'
+        name: Verify regression tests
+        run: python3 -m unittest discover -s tests -v
       - if: steps.due.outputs.eligible == 'true'
         name: Publish eligible timed queue
         run: |
