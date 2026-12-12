@@ -35,9 +35,10 @@ jobs:
           PY
       - if: steps.due.outputs.eligible == 'true'
         run: python3 -m pip install -r requirements.txt
+      # Tests run independently in the Tests workflow; they must not inherit TIMED_ONLY.
       - if: steps.due.outputs.eligible == 'true'
+        name: Publish eligible timed queue
         run: |
-          python3 -m unittest discover -s tests -v
           git config user.name postforge-bot
           git config user.email postforge-bot@users.noreply.github.com
           python3 scripts/publish.py
