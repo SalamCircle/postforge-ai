@@ -7,6 +7,7 @@ import os
 import pathlib
 import re
 import subprocess
+import time
 import urllib.request
 import urllib.parse
 
@@ -447,10 +448,59 @@ def queue_paths(day):
     return sorted(p for p in (ROOT / "queue").glob(day + "*.json")
                   if re.fullmatch(re.escape(day) + r"(?:-[A-Za-z0-9_-]{1,64})?\.json", p.name))
 
+def wait_for_scheduled_queue(day, *, max_wait_seconds=7200, poll_seconds=15,
+                             now_fn=None, sleep_fn=None):
+    """Hold a queue-push run until its scheduled minute, within the existing due window."""
+    now_fn = now_fn or (lambda: datetime.datetime.now(datetime.timezone.utc))
+    sleep_fn = sleep_fn or time.sleep
+    if max_wait_seconds <= 0 or poll_seconds <= 0:
+        return
+
+    started = now_fn()
+    deadline = started + datetime.timedelta(seconds=max_wait_seconds)
+    while True:
+        now = now_fn()
+        if now >= deadline:
+            return
+
+        future = []
+        for path in queue_paths(day):
+            if path.stat().st_size > 24000:
+                raise ValueError("Queue too large")
+            item = validate(json.loads(path.read_text()), day)
+            value = item.get("scheduled_at")
+            if value is None:
+                continue
+
+            scheduled = parse_scheduled(value)
+            if scheduled.date().isoformat() != day or scheduled.date() != now.date():
+                continue
+            if scheduled <= now or scheduled > deadline:
+                continue
+            if now > scheduled + datetime.timedelta(hours=2):
+                continue
+
+            digest = fingerprint(item["text"])
+            receipt = ROOT / "state" / (digest + ".json")
+            if receipt.exists() or duplicate(item, ROOT / "state"):
+                continue
+            future.append(scheduled)
+
+        if not future:
+            return
+        remaining = (min(future) - now).total_seconds()
+        if remaining <= 0:
+            return
+        sleep_fn(min(remaining, poll_seconds, (deadline - now).total_seconds()))
+
+
 def main():
     day = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    if os.environ.get("WAIT_FOR_DUE") == "true":
+        wait_for_scheduled_queue(day)
     for path in queue_paths(day):
         publish_one(path, day)
+
 
 def publish_one(path, day, *, reviewed_now=False):
     if path.stat().st_size > 24000: raise ValueError("Queue too large")
