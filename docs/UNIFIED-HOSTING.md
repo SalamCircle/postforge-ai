@@ -12,9 +12,9 @@ If you want your own website, copy the clean official template a second time as 
 
 [![Open official PostForge AI repository](assets/hosting-repo-form.svg)](https://github.com/SalamCircle/postforge-ai)
 
-Once the owner enables GitHub templates, choose **Use this template → Create a new repository**, your own account, name `postforge-web`, visibility **Public**, default branch only. This is a clean public copy, distinct from your private publishing repository. It contains already-public source and an `index.html` at the root that opens the static dashboard. Never connect the public copy as a publishing workspace or add tokens, records or credentials to it. Publishing workflows require a private repository.
+The official GitHub template is already enabled. Choose **Use this template → Create a new repository**, your own account, name `postforge-web`, visibility **Public**, default branch only. This is an optional, separate website copy for hosting the dashboard. It contains already-public source and an `index.html` at the root that opens the static dashboard. Never connect the public website copy as a publishing workspace or add tokens, records or credentials to it. Publishing workflows require a private repository.
 
-[Open template form when enabled](https://github.com/SalamCircle/postforge-ai/generate). If the template button is absent, use the existing hosted dashboard until the owner activates it. If you already have the prepared public copy, skip to Hosting 2.
+[Open the official template creation form](https://github.com/SalamCircle/postforge-ai/generate). If you already have the prepared public copy, skip to Hosting 2. Otherwise, you can simply keep using the official hosted dashboard and skip these hosting steps.
 
 For a strictly frontend-only public repository, the [website-template branch](https://github.com/SalamCircle/postforge-ai/tree/website-template) and frontend-only ZIP on [Releases](https://github.com/SalamCircle/postforge-ai/releases) remain available as an advanced alternative.
 

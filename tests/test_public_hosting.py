@@ -17,7 +17,7 @@ class PublicHostingTests(unittest.TestCase):
         guide = (ROOT / "docs/UNIFIED-HOSTING.md").read_text()
         self.assertIn("separate public website repository", guide)
         self.assertIn("main → / (root) → Save", guide)
-        self.assertIn("Never connect the public copy as a publishing workspace", guide)
+        self.assertIn("Never connect the public website copy as a publishing workspace", guide)
         self.assertIn("https://github.com/SalamCircle/postforge-ai/generate", guide)
 
     def test_official_template_explains_private_user_workspaces(self):
@@ -43,3 +43,15 @@ class PublicHostingTests(unittest.TestCase):
         self.assertIn("Template is ready", illustration)
         self.assertIn("create your own private workspace", illustration)
         self.assertNotIn("owner must enable GitHub template", illustration)
+
+    def test_optional_website_hosting_uses_active_template_guidance(self):
+        page = (ROOT / "docs/mobile/index.html").read_text()
+        guide = (ROOT / "docs/UNIFIED-HOSTING.md").read_text()
+        self.assertIn("already-enabled GitHub template", page)
+        self.assertIn("keep your publishing workspace private", page)
+        self.assertIn("The official GitHub template is already enabled", guide)
+        self.assertIn("official template creation form", guide)
+        self.assertIn("skip these hosting steps", guide)
+        self.assertNotIn("when enabled", page.lower())
+        self.assertNotIn("Once the owner enables GitHub templates", guide)
+        self.assertNotIn("until the owner activates it", guide)
