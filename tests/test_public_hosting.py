@@ -19,3 +19,16 @@ class PublicHostingTests(unittest.TestCase):
         self.assertIn("main → / (root) → Save", guide)
         self.assertIn("Never connect the public copy as a publishing workspace", guide)
         self.assertIn("https://github.com/SalamCircle/postforge-ai/generate", guide)
+
+    def test_official_template_explains_private_user_workspaces(self):
+        readme = (ROOT / "README.md").read_text()
+        setup = (ROOT / "docs/UNIFIED-SETUP.md").read_text()
+        foundation = (ROOT / "docs/UNIFIED-FOUNDATION.md").read_text()
+        self.assertIn("already enabled as a GitHub template", readme)
+        self.assertIn("not a shared publishing account", readme)
+        self.assertIn("already-enabled official GitHub template", setup)
+        self.assertIn("publisher workflows are intentionally skipped in the public source repository", setup)
+        self.assertIn("Publishing, schedules, receipts and credentials belong in your own private copy", foundation)
+        for content in (readme, setup, foundation):
+            self.assertNotIn("once the owner enables the GitHub template setting", content)
+            self.assertIn("https://github.com/SalamCircle/postforge-ai/generate", content)
