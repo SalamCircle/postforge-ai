@@ -6,9 +6,9 @@
 
 **Existing installation?** Keep your own private repository and skip this step.
 
-For a new installation, open the official PostForge AI repository using the visual card. Once GitHub displays **Use this template**, select **Create a new repository**, choose your own account, enter a name such as `postforge-ai-private`, select **Private**, leave **Include all branches** unchecked, and create your copy. The template copies the prepared source; do not create an empty repository, fork a live deployment or upload ZIP files as part of the normal setup.
+For a new installation, open the official PostForge AI repository using the visual card. Select **Use this template → Create a new repository**, choose your own account, enter a name such as `postforge-ai-private`, select **Private**, leave **Include all branches** unchecked, and create your copy. The official template is already enabled; [open the direct template creation form](https://github.com/SalamCircle/postforge-ai/generate) if needed. This creates your own workspace with the publishing engine. Do not create an empty repository, fork a live deployment or upload ZIP files as part of the normal setup.
 
-**Availability:** the Unified Edition default branch passed offline release checks. If **Use this template** is not visible, the repository owner has not activated GitHub's template setting. [Open the template form when enabled](https://github.com/SalamCircle/postforge-ai/generate). Never substitute another person's private deployment.
+**Important:** the public repository is a starter template and shared web dashboard, not a shared publishing workspace. Its publisher workflow is deliberately skipped in the public repository. Publishing, schedules, receipts and credentials belong in your own private copy. The template setting is active; if the button is not visible, use the direct form above while signed into GitHub. Never add LinkedIn tokens, personal queues or publication history to the public repository.
 
 ## Step 2 — Create your LinkedIn developer application
 
