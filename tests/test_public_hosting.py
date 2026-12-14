@@ -17,7 +17,7 @@ class PublicHostingTests(unittest.TestCase):
         guide = (ROOT / "docs/UNIFIED-HOSTING.md").read_text()
         self.assertIn("separate public website repository", guide)
         self.assertIn("main → / (root) → Save", guide)
-        self.assertIn("Never connect the public copy as a publishing workspace", guide)
+        self.assertIn("Never connect the public website copy as a publishing workspace", guide)
         self.assertIn("https://github.com/SalamCircle/postforge-ai/generate", guide)
 
     def test_official_template_explains_private_user_workspaces(self):
