@@ -12,7 +12,7 @@ MIT-licensed, provider-independent LinkedIn publishing and content workspace. On
 
 [![Complete visual setup](docs/assets/unified-start.svg)](docs/UNIFIED-SETUP.md)
 
-The Unified Edition source passed offline release checks. On the official repository, choose **Use this template → Create a new repository**, select your own account, choose **Private**, and copy only the default branch. If the button is missing, the owner has not enabled GitHub's template setting yet. [Open the template form when enabled](https://github.com/SalamCircle/postforge-ai/generate). Never fork or expose a live private workspace.
+The Unified Edition source passed offline release checks. The official repository is already enabled as a GitHub template. Choose **Use this template → Create a new repository**, select your own account, choose **Private**, and copy only the default branch. If GitHub does not show the button, use the [direct template creation form](https://github.com/SalamCircle/postforge-ai/generate) while signed in. The public repository is the shared source and hosted dashboard, not a shared publishing account: its publisher workflow is intentionally skipped there and runs from each user's own private copy. Never add credentials, queue posts or workspace history to the public repository.
 
 ## Open the dashboard
 
