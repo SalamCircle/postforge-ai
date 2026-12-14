@@ -32,3 +32,14 @@ class PublicHostingTests(unittest.TestCase):
         for content in (readme, setup, foundation):
             self.assertNotIn("once the owner enables the GitHub template setting", content)
             self.assertIn("https://github.com/SalamCircle/postforge-ai/generate", content)
+
+    def test_live_first_use_panel_matches_active_template(self):
+        page = (ROOT / "docs/mobile/index.html").read_text()
+        illustration = (ROOT / "docs/assets/setup-detail-01-form.svg").read_text()
+        self.assertIn("Template is ready", page)
+        self.assertIn("The official GitHub template is already enabled", page)
+        self.assertIn("Create your private workspace", page)
+        self.assertNotIn("owner must enable it in GitHub settings", page)
+        self.assertIn("Template is ready", illustration)
+        self.assertIn("create your own private workspace", illustration)
+        self.assertNotIn("owner must enable GitHub template", illustration)
