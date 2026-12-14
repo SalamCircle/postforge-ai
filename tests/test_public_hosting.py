@@ -27,7 +27,7 @@ class PublicHostingTests(unittest.TestCase):
         self.assertIn("already enabled as a GitHub template", readme)
         self.assertIn("not a shared publishing account", readme)
         self.assertIn("already-enabled official GitHub template", setup)
-        self.assertIn("publisher workflows are intentionally skipped in the public source repository", setup)
+        self.assertIn("publishing workflows are intentionally skipped in the public source repository", setup)
         self.assertIn("Publishing, schedules, receipts and credentials belong in your own private copy", foundation)
         for content in (readme, setup, foundation):
             self.assertNotIn("once the owner enables the GitHub template setting", content)
